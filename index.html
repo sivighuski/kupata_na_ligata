@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="bg">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Купата на Лигата — The Unity</title>
+<meta name="description" content="Купата на Лигата — елиминационна схема и резултати.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--night:#0E1A2B;--card:#16263D;--card2:#1D3050;--line:#2A3F5F;--gold:#E3B23C;--dim:#8FA3C2;--text:#EAF0FA;--green:#4CAF6D;--red:#E2574C}
+*{box-sizing:border-box}body{margin:0;background:var(--night);color:var(--text);font-family:Inter,sans-serif}
+header{text-align:center;padding:2.4rem 1rem 1.5rem;border-bottom:1px solid var(--line);background:radial-gradient(ellipse at top,rgba(227,178,60,.09),transparent 65%)}
+h1{font:2.8rem 'Bebas Neue';letter-spacing:2px;color:var(--gold);margin:0}header p{color:var(--dim);margin:.35rem 0}
+.pill{display:inline-block;border:1px solid var(--gold-dim,var(--gold));border-radius:999px;padding:.3rem .8rem;color:var(--gold);font-size:.75rem;margin-top:.7rem}
+.toolbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;padding:.65rem max(16px,calc((100vw - 1200px)/2));background:#16263df2;border-bottom:1px solid #9C7A2E}
+button,.btn{border:1px solid var(--line);border-radius:7px;background:var(--card2);color:var(--text);padding:.55rem .85rem;font-weight:600;cursor:pointer;font-size:.82rem}
+button.primary{background:var(--gold);color:var(--night);border-color:var(--gold)}button:disabled{opacity:.5;cursor:not-allowed}
+.status{color:var(--dim);font-size:.8rem}.spacer{flex:1}
+main{max-width:1400px;margin:auto;padding:1.2rem}
+.notice{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:8px;padding:.8rem 1rem;color:var(--dim);font-size:.85rem;margin-bottom:1.3rem}
+.section-title{font:1.5rem 'Bebas Neue';letter-spacing:1px;color:var(--gold);margin:1rem 0}
+.bracket{display:flex;gap:18px;overflow-x:auto;padding:0 0 1.2rem;align-items:stretch}
+.round{flex:0 0 235px;display:flex;flex-direction:column;gap:12px}
+.round h2{text-align:center;font:1.1rem 'Bebas Neue';letter-spacing:1px;color:var(--dim);margin:.25rem 0}
+.match{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.7rem;box-shadow:0 6px 16px #0001}
+.match-head{display:flex;justify-content:space-between;color:var(--dim);font-size:.68rem;margin-bottom:.5rem;text-transform:uppercase;letter-spacing:.5px}
+.teamrow{display:flex;align-items:center;gap:.45rem;background:var(--night);border:1px solid var(--line);border-radius:6px;padding:.42rem .5rem;margin-top:.35rem;min-height:39px}
+.teamname{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.82rem}
+.score{font:700 .95rem 'Roboto Mono';color:var(--gold);min-width:18px;text-align:right}
+.teamrow input[type=text]{min-width:0;width:100%;background:transparent;border:0;color:var(--text);font:500 .8rem Inter;outline:none}
+.teamrow input[type=number]{width:40px;background:var(--card2);border:1px solid var(--line);border-radius:4px;color:var(--gold);padding:.25rem;text-align:center;font:700 .9rem 'Roboto Mono'}
+.when{display:flex;gap:.35rem;margin-top:.5rem}.when input{width:50%;min-width:0;background:var(--night);border:1px solid var(--line);color:var(--dim);padding:.3rem;border-radius:5px;font-size:.7rem}
+.empty{font-size:.76rem;color:var(--dim);font-style:italic}.round-note{font-size:.75rem;color:var(--dim);line-height:1.5;background:#0E1A2B;border:1px dashed var(--line);padding:.65rem;border-radius:7px}
+footer{text-align:center;color:var(--dim);font-size:.72rem;padding:1rem 1rem 2.5rem}
+@media(max-width:600px){h1{font-size:2.2rem}main{padding:.8rem}.round{flex-basis:220px}}
+</style></head>
+<body>
+<header><h1>Купата на Лигата</h1><p>Директни елиминации · един мач на кръг</p><div class="pill">THE UNITY · DSG BUILD</div></header>
+<div class="toolbar" id="toolbar"><span class="status" id="mode">Зареждане на схемата…</span><span class="spacer"></span><button id="loginBtn">Admin вход</button><button id="logoutBtn" hidden>Изход</button><button id="saveBtn" class="primary" hidden>Запази в GitHub</button><button id="discardBtn" hidden>Презареди</button></div>
+<main><div class="notice"><b>Формат:</b> 16 мача в първия кръг. След всеки кръг се тегли нов жребий, затова следващите двойки се въвеждат ръчно от администратора — схемата не свързва автоматично победителите.</div>
+<div class="section-title">Елиминационна схема</div><div class="bracket" id="bracket"><div class="empty">Зареждане…</div></div></main>
+<footer>Купата на Лигата · Резултатите се обновяват при презареждане и автоматично на всеки 45 секунди.</footer>
+<script>
+const CONFIG={owner:"sivighuski",repo:"kupata_na_ligata",branch:"main",dataPath:"bracket.json",tokenKey:"kupata_na_ligata_gh_token"};
+const rounds=[["round1","1/8-финали",16],["round2","1/4-финали · нов жребий",8],["round3","Полуфинали · нов жребий",4],["round4","Финалисти",2],["final","Финал",1]];
+let data=null,admin=false,dirty=false,token=localStorage.getItem(CONFIG.tokenKey)||"",login="";
+const $=id=>document.getElementById(id);
+const local=location.protocol==="file:"||["localhost","127.0.0.1"].includes(location.hostname);
+const wantsAdmin=new URLSearchParams(location.search).has("admin")||location.hash==="#admin";
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+async function load(){try{let url=local?"./bracket.json":`https://raw.githubusercontent.com/${CONFIG.owner}/${CONFIG.repo}/${CONFIG.branch}/bracket.json?t=${Date.now()}`;let r=await fetch(url,{cache:"no-store"});if(!r.ok)throw Error("Не успях да заредя bracket.json");data=await r.json();render();}catch(e){$("bracket").innerHTML='<div class="notice">Не могат да се заредят данните. Провери дали bracket.json е в репозиторията.</div>';$("mode").textContent=e.message;}}
+function render(){if(!data)return;$("bracket").innerHTML=rounds.map(([key,title])=>`<section class="round"><h2>${title}</h2>${data[key].map((m,i)=>matchHtml(key,m,i)).join("")}${key!=="round1"?'<div class="round-note">Нов жребий след предходния кръг. Въведи имената на двата отбора тук.</div>':""}</section>`).join("");$("mode").textContent=admin?`Админ режим${login?" · @"+login:" · локален режим"}${dirty?" · има незапазени промени":""}`:"Публичен изглед";$("loginBtn").hidden=admin;$("logoutBtn").hidden=!admin;$("saveBtn").hidden=!admin;$("discardBtn").hidden=!admin;document.querySelectorAll("[data-field]").forEach(el=>el.addEventListener("input",change));}
+function matchHtml(key,m,i){const isAdmin=admin;const team=(side)=>`<div class="teamrow"><span class="teamname">${isAdmin?`<input type="text" aria-label="Отбор ${side==="a"?"А":"Б"}" placeholder="Въведи отбор…" data-field="${key}.${i}.${side}" value="${esc(m[side])}">`:`<span class="${m[side]?"":"empty"}">${esc(m[side]||"Очаква се жребият")}</span>`}</span>${isAdmin?`<input type="number" min="0" max="99" aria-label="Голове" data-field="${key}.${i}.${side==="a"?"as":"bs"}" value="${m[side==="a"?"as":"bs"]??""}">`:`<span class="score">${m[side==="a"?"as":"bs"]??"–"}</span>`}</div>`;
+return `<article class="match"><div class="match-head"><span>Мач ${m.id||i+1}</span><span>${key==="round1"?"Първи кръг":key==="final"?"Финал":"Елиминации"}</span></div>${team("a")}${team("b")}<div class="when">${isAdmin?`<input placeholder="Дата" aria-label="Дата" data-field="${key}.${i}.date" value="${esc(m.date)}"><input placeholder="Час" aria-label="Час" data-field="${key}.${i}.time" value="${esc(m.time)}">`:`<span class="status">${esc([m.date,m.time].filter(Boolean).join(" · ")||"Дата предстои")}</span>`}</div></article>`}
+function change(e){let [key,idx,field]=e.target.dataset.field.split(".");let m=data[key][Number(idx)];m[field]=field==="as"||field==="bs"?(e.target.value===""?null:Number(e.target.value)):e.target.value;dirty=true;$("mode").textContent="Админ режим · има незапазени промени";}
+async function verify(t){let r=await fetch("https://api.github.com/user",{headers:{Authorization:"Bearer "+t,Accept:"application/vnd.github+json"}});if(!r.ok)throw Error("GitHub токенът е невалиден или няма достъп.");return (await r.json()).login;}
+$("loginBtn").onclick=async()=>{if(local){admin=true;render();return;}let t=prompt("Постави GitHub fine-grained token с Contents: Read and write достъп само до репозиторията "+CONFIG.repo+".");if(!t)return;try{login=await verify(t);token=t;localStorage.setItem(CONFIG.tokenKey,t);admin=true;render();}catch(e){alert(e.message)}};
+$("logoutBtn").onclick=()=>{admin=false;token="";login="";localStorage.removeItem(CONFIG.tokenKey);render();};
+$("discardBtn").onclick=()=>{if(confirm("Да отхвърля ли промените и да презаредя данните?")){dirty=false;load();}};
+$("saveBtn").onclick=async()=>{if(local){download();return;}if(!token){alert("Влез отново в админ режим.");return;}try{$("saveBtn").disabled=true;const path=`https://api.github.com/repos/${CONFIG.owner}/${CONFIG.repo}/contents/${CONFIG.dataPath}`;let r=await fetch(path+"?ref="+CONFIG.branch,{headers:{Authorization:"Bearer "+token,Accept:"application/vnd.github+json"}});if(!r.ok)throw Error("Не мога да прочета файла от GitHub.");let cur=await r.json();data.updatedAt=new Date().toISOString();let bytes=new TextEncoder().encode(JSON.stringify(data,null,2));let binary="";bytes.forEach(b=>binary+=String.fromCharCode(b));let content=btoa(binary);r=await fetch(path,{method:"PUT",headers:{Authorization:"Bearer "+token,Accept:"application/vnd.github+json","Content-Type":"application/json"},body:JSON.stringify({message:"Update tournament bracket and scores",content,sha:cur.sha,branch:CONFIG.branch})});if(!r.ok)throw Error("GitHub отказа записа ("+r.status+"). Провери правата на токена.");dirty=false;alert("Записано в GitHub! Публичната страница ще се обнови скоро.");render();}catch(e){alert(e.message)}finally{$("saveBtn").disabled=false;}};
+function download(){data.updatedAt=new Date().toISOString();let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="bracket.json";a.click();URL.revokeObjectURL(a.href);dirty=false;alert("Свали се bracket.json. Замени файла в папката с него.");}
+if(wantsAdmin&&token&&!local){verify(token).then(n=>{login=n;admin=true;render();}).catch(()=>{localStorage.removeItem(CONFIG.tokenKey);token="";});}
+load();setInterval(()=>{if(!dirty)load();},45000);
+</script></body></html>

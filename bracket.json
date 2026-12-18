@@ -1,0 +1,295 @@
+{
+  "version": 1,
+  "updatedAt": null,
+  "tournament": "Купата на Лигата",
+  "subtitle": "The Unity — DSG Build",
+  "round1": [
+    {
+      "id": 1,
+      "a": "The Unity",
+      "b": "DSG Build",
+      "as": null,
+      "bs": null,
+      "date": "",
+      "time": ""
+    },
+    {
+      "id": 2,
+      "a": "мфк тича",
+      "b": "Fermopolis",
+      "as": null,
+      "bs": null,
+      "date": "",
+      "time": ""
+    },
+    {
+      "id": 3,
+      "a": "Валекс",
+      "b": "MFC Firefighters",
+      "as": null,
+      "bs": null,
+      "date": "",
+      "time": ""
+    },
+    {
+      "id": 4,
+      "a": "Therma Village",
+      "b": "Сивите Гъски",
+      "as": null,
+      "bs": null,
+      "date": "",
+      "time": ""
+    },
+    {
+      "id": 5,
+      "a": "Монтана2",
+      "b": "Digital United",
+      "as": null,
+      "bs": null,
+      "date": "",
+      "time": ""
+    },
+    {
+      "id": 6,
+      "a": "Пекарни Чочо",
+      "b": "FC Inazuma",
+      "as": null,
+      "bs": null,
+      "date": "",
+      "time": ""
+    },
+    {
+      "id": 7,
+      "a": "МФК Волов",
+      "b": "СТБ Добрич",
+      "as": null,
+      "bs": null,
+      "date": "",
+      "time": ""
+    },
+    {
+      "id": 8,
+      "a": "ФК Дружба ХИПО",
+      "b": "МФК Импакт2",
+      "as": null,
+      "bs": null,
+      "date": "",
+      "time": ""
+    },
+    {
+      "id": 9,
+      "a": "FC Varna Tridents",
+      "b": "FC Fullmax",
+      "as": null,
+      "bs": null,
+      "date": "",
+      "time": ""
+    },
+    {
+      "id": 10,
+      "a": "Лудата Банда",
+      "b": "MFC Old School",
+      "as": null,
+      "bs": null,
+      "date": "",
+      "time": ""
+    },
+    {
+      "id": 11,
+      "a": "Нищо Лично",
+      "b": "Любимец 13",
+      "as": null,
+      "bs": null,
+      "date": "",
+      "time": ""
+    },
+    {
+      "id": 12,
+      "a": "ФК Ария",
+      "b": "МФК Монтана",
+      "as": null,
+      "bs": null,
+      "date": "",
+      "time": ""
+    },
+    {
+      "id": 13,
+      "a": "АМФК Галактикос",
+      "b": "МФК Финт",
+      "as": null,
+      "bs": null,
+      "date": "",
+      "time": ""
+    },
+    {
+      "id": 14,
+      "a": "Спейс Тийм",
+      "b": "МФК Импакт",
+      "as": null,
+      "bs": null,
+      "date": "",
+      "time": ""
+    },
+    {
+      "id": 15,
+      "a": "MFC TNT",
+      "b": "МФК Рувик",
+      "as": null,
+      "bs": null,
+      "date": "",
+      "time": ""
+    },
+    {
+      "id": 16,
+      "a": "Абсолют",
+      "b": "Лешояди",
+      "as": null,
+      "bs": null,
+      "date": "",
+      "time": ""
+    }
+  ],
+  "round2": [
+    {
+      "id": 1,
+      "a": "",
+      "b": "",
+      "as": null,
+      "bs": null,
+      "date": "",
+      "time": ""
+    },
+    {
+      "id": 2,
+      "a": "",
+      "b": "",
+      "as": null,
+      "bs": null,
+      "date": "",
+      "time": ""
+    },
+    {
+      "id": 3,
+      "a": "",
+      "b": "",
+      "as": null,
+      "bs": null,
+      "date": "",
+      "time": ""
+    },
+    {
+      "id": 4,
+      "a": "",
+      "b": "",
+      "as": null,
+      "bs": null,
+      "date": "",
+      "time": ""
+    },
+    {
+      "id": 5,
+      "a": "",
+      "b": "",
+      "as": null,
+      "bs": null,
+      "date": "",
+      "time": ""
+    },
+    {
+      "id": 6,
+      "a": "",
+      "b": "",
+      "as": null,
+      "bs": null,
+      "date": "",
+      "time": ""
+    },
+    {
+      "id": 7,
+      "a": "",
+      "b": "",
+      "as": null,
+      "bs": null,
+      "date": "",
+      "time": ""
+    },
+    {
+      "id": 8,
+      "a": "",
+      "b": "",
+      "as": null,
+      "bs": null,
+      "date": "",
+      "time": ""
+    }
+  ],
+  "round3": [
+    {
+      "id": 1,
+      "a": "",
+      "b": "",
+      "as": null,
+      "bs": null,
+      "date": "",
+      "time": ""
+    },
+    {
+      "id": 2,
+      "a": "",
+      "b": "",
+      "as": null,
+      "bs": null,
+      "date": "",
+      "time": ""
+    },
+    {
+      "id": 3,
+      "a": "",
+      "b": "",
+      "as": null,
+      "bs": null,
+      "date": "",
+      "time": ""
+    },
+    {
+      "id": 4,
+      "a": "",
+      "b": "",
+      "as": null,
+      "bs": null,
+      "date": "",
+      "time": ""
+    }
+  ],
+  "round4": [
+    {
+      "id": 1,
+      "a": "",
+      "b": "",
+      "as": null,
+      "bs": null,
+      "date": "",
+      "time": ""
+    },
+    {
+      "id": 1,
+      "a": "",
+      "b": "",
+      "as": null,
+      "bs": null,
+      "date": "",
+      "time": ""
+    }
+  ],
+  "final": [
+    {
+      "id": 1,
+      "a": "",
+      "b": "",
+      "as": null,
+      "bs": null,
+      "date": "",
+      "time": ""
+    }
+  ]
+}
